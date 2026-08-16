@@ -1,0 +1,101 @@
+============================================================
+Model: LogisticRegression
+============================================================
+Accuracy:    0.5501
+Macro F1:    0.4802
+Weighted F1: 0.5894
+
+--- Classification Report ---
+              precision    recall  f1-score   support
+
+           I       0.31      0.65      0.42      1131
+          II       0.88      0.51      0.65      4939
+         III       0.25      0.73      0.37       451
+
+    accuracy                           0.55      6521
+   macro avg       0.48      0.63      0.48      6521
+weighted avg       0.74      0.55      0.59      6521
+
+--- Confusion Matrix ---
+            pred_I  pred_II  pred_III
+actual_I       732      290       109
+actual_II     1519     2525       895
+actual_III      75       46       330
+
+============================================================
+Model: RandomForest
+============================================================
+Accuracy:    0.6617
+Macro F1:    0.6123
+Weighted F1: 0.6905
+
+--- Classification Report ---
+              precision    recall  f1-score   support
+
+           I       0.38      0.89      0.53      1131
+          II       0.96      0.60      0.74      4939
+         III       0.46      0.76      0.57       451
+
+    accuracy                           0.66      6521
+   macro avg       0.60      0.75      0.61      6521
+weighted avg       0.82      0.66      0.69      6521
+
+--- Confusion Matrix ---
+            pred_I  pred_II  pred_III
+actual_I      1002      104        25
+actual_II     1586     2970       383
+actual_III      80       28       343
+
+============================================================
+Model: XGBoost
+============================================================
+Accuracy:    0.7914
+Macro F1:    0.7228
+Weighted F1: 0.8056
+
+--- Classification Report ---
+              precision    recall  f1-score   support
+
+           I       0.53      0.85      0.66      1131
+          II       0.95      0.77      0.85      4939
+         III       0.54      0.85      0.66       451
+
+    accuracy                           0.79      6521
+   macro avg       0.67      0.83      0.72      6521
+weighted avg       0.85      0.79      0.81      6521
+
+--- Confusion Matrix ---
+            pred_I  pred_II  pred_III
+actual_I       963      147        21
+actual_II      815     3813       311
+actual_III      28       38       385
+
+--- Top 20 Feature Importances ---
+tfidf_implant       0.063152
+classification      0.039177
+tfidf_indicated     0.031078
+tfidf_set           0.030756
+tfidf_size          0.021989
+tfidf_pump          0.021169
+tfidf_pressure      0.020767
+tfidf_infusion      0.020347
+tfidf_catheter      0.020306
+tfidf_therapy       0.018292
+tfidf_instrument    0.017440
+tfidf_tibial        0.016858
+tfidf_screw         0.015862
+tfidf_mm            0.015581
+tfidf_item          0.014820
+tfidf_tip           0.014351
+tfidf_hip           0.014319
+tfidf_blood         0.013902
+tfidf_care          0.013695
+tfidf_treatment     0.013635
+
+============================================================
+Summary Comparison (sorted by macro_f1 desc)
+============================================================
+             model  accuracy  macro_f1  weighted_f1  class_I_recall
+           XGBoost    0.7914    0.7228       0.8056          0.8515
+      RandomForest    0.6617    0.6123       0.6905          0.8859
+LogisticRegression    0.5501    0.4802       0.5894          0.6472
